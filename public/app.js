@@ -31,8 +31,15 @@ async function loadSite() {
   $("#welcome-title").innerHTML = `${escapeHTML(s.welcomeMessage || "Happy Anniversary, Dikshu!").replace(/,\s*/g,",<br>")}`;
   $("#final-letter").textContent = s.finalLetter || "";
   $("#scratch-message").textContent = s.scratchMessage || "I LOVE YOU DIKSHU ❤️";
-  setVideo($("#anniversary-player"), $("#anniversary-empty"), $("#anniversary-download"), s.anniversaryVideo);
-  setVideo($("#cinema-player"), $("#cinema-empty"), null, s.cinemaVideo);
+  // Keep the two videos bundled with the project so they work without admin uploads.
+  setVideo($("#anniversary-player"), $("#anniversary-empty"), $("#anniversary-download"), {
+    url: "/media/anniversary-video.mp4",
+    name: "anniversary-video.mp4"
+  });
+  setVideo($("#cinema-player"), $("#cinema-empty"), null, {
+    url: "/media/first-video.mp4",
+    name: "first-video.mp4"
+  });
   renderMemories(siteData.memories || []);
   if (s.music?.url) {
     $("#background-music").src = s.music.url;
