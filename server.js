@@ -139,7 +139,7 @@ app.get("/api/public", requireSite, async (_req, res, next) => {
   try {
     const data = await readData();
     const publicMemories = data.memories.map(({ id, title, caption, type, url, createdAt }) => ({ id, title, caption, type, url, createdAt }));
-    res.json({ settings: { title: data.settings.title, subtitle: data.settings.subtitle, welcomeMessage: data.settings.welcomeMessage, finalLetter: data.settings.finalLetter, scratchMessage: data.settings.scratchMessage, music: data.settings.music, anniversaryVideo: data.settings.anniversaryVideo, cinemaVideo: data.settings.cinemaVideo }, memories: publicMemories });
+    res.json({ settings: { title: data.settings.title, subtitle: data.settings.subtitle, welcomeMessage: data.settings.welcomeMessage, finalLetter: data.settings.finalLetter, scratchMessage: data.settings.scratchMessage, music: data.settings.music, anniversaryVideo: { url: "/media/anniversary-video.mp4", name: "Anniversary video.mp4", mime: "video/mp4" }, cinemaVideo: { url: "/media/first-video.mp4", name: "First video.mp4", mime: "video/mp4" } }, memories: publicMemories });
   } catch (e) { next(e); }
 });
 app.post("/api/feedback", requireSite, async (req, res, next) => {
